@@ -1,0 +1,34 @@
+{
+  "manifestVersion": 2,
+  "id": "api-usage-panel",
+  "name": "API 用量分析",
+  "version": "0.1.0",
+  "description": "按 Orca workspace 聚合 magpie 大模型调用：TTFT、输出速率、耗时分布与限流归因。",
+  "license": "MIT",
+  "repository": "https://github.com/Tao-Xiao-NJ/orca-plugins/tree/main/plugins/api-usage-panel",
+  "engines": {
+    "orca": ">=1.4.247"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "api-usage-panel",
+        "title": "API 用量分析",
+        "icon": "blocks",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "workspace:read"
+    }
+  ]
+}
