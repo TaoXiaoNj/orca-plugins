@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-catalog.v2.schema.json",
+  "catalogVersion": 2,
+  "name": "TaoXiaoNj Orca plugins",
+  "owner": "taoxiaonj",
+  "plugins": [
+    {
+      "id": "taoxiaonj.api-usage-panel",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/TaoXiaoNj/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/api-usage-panel"
+      },
+      "description": "按 Orca workspace 聚合 magpie 大模型调用：TTFT、输出速率、耗时分布与限流归因。",
+      "categories": [
+        "panels"
+      ],
+      "releases": [
+        {
+          "version": "0.1.1",
+          "commit": "c1996b4dac12b6bd4fa5ebb2819dc054da9fdb16",
+          "contentHash": "6e87c1a717b0d58f356327f5a6b099eef33c1be3ca57a3382a23b88dcbd8f8da",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.247",
+          "name": "API 用量分析",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "API 用量分析"
+            }
+          ],
+          "capabilities": [
+            "storage:own",
+            "workspace:read"
+          ]
+        }
+      ]
+    }
+  ]
+}
