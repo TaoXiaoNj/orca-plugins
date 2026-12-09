@@ -103,7 +103,7 @@ orca plugin shot local.api-usage-panel --panel api-usage-panel --width 400 \
 在 Orca 里从仓库安装：
 
 ```sh
-orca plugin install https://github.com/Tao-Xiao-NJ/orca-plugins/tree/main/plugins/api-usage-panel
+orca plugin install https://github.com/TaoXiaoNj/orca-plugins/tree/main/plugins/api-usage-panel
 ```
 
 或从插件市场搜索「API 用量分析」。插件只读本机 `~/.config/magpie` 下的日志与 sqlite

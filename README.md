@@ -13,7 +13,7 @@ Orca 插件集合（单仓库，多插件）。
 从本仓库子目录安装单个插件：
 
 ```sh
-orca plugin install https://github.com/Tao-Xiao-NJ/orca-plugins/tree/main/plugins/api-usage-panel
+orca plugin install https://github.com/TaoXiaoNj/orca-plugins/tree/main/plugins/api-usage-panel
 ```
 
 或在 Orca 插件市场里搜索插件名。
