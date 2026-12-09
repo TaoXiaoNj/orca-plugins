@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "api-usage-panel",
   "name": "API 用量分析",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "按 Orca workspace 聚合 magpie 大模型调用：TTFT、输出速率、耗时分布与限流归因。",
   "license": "MIT",
   "repository": "https://github.com/TaoXiaoNj/orca-plugins/tree/main/plugins/api-usage-panel",
