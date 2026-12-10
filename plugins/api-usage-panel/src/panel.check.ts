@@ -213,7 +213,7 @@ function event(
 }
 
 function emptySnapshot(): StatsSnapshot {
-  return snapshot('24h', [], null)
+  return snapshot('30m', [], null)
 }
 
 const healthy = [
@@ -286,13 +286,13 @@ export default defineCheck({
     requests: { 'stats.get': () => emptySnapshot() }
   },
   'no-limits': {
-    requests: { 'stats.get': () => snapshot('24h', healthy, null) }
+    requests: { 'stats.get': () => snapshot('30m', healthy, null) }
   },
   'overload-only': {
     requests: {
       'stats.get': () =>
         snapshot(
-          '24h',
+          '30m',
           overloaded,
           null,
           [
@@ -312,7 +312,7 @@ export default defineCheck({
     requests: {
       'stats.get': () =>
         snapshot(
-          '24h',
+          '30m',
           quota,
           workspace({
             id: 'unassigned',
@@ -350,7 +350,7 @@ export default defineCheck({
     requests: {
       'stats.get': () =>
         snapshot(
-          '24h',
+          '30m',
           other,
           null,
           [
