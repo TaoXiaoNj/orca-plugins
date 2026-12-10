@@ -157,6 +157,12 @@ test('aggregates usage, routing folders and absorbed limits with an incremental 
   try {
     let worker = await mountWorker(main, { host })
     const first = (await worker.request('stats.get', { window: '2d' })) as StatsSnapshot
+    const fallback = (await worker.request('stats.get', {
+      window: 'bogus' as StatsSnapshot['window']
+    })) as StatsSnapshot
+    assert.equal(fallback.window, '30m')
+    const day = (await worker.request('stats.get', { window: '24h' })) as StatsSnapshot
+    assert.equal(day.window, '24h')
     assert.equal(first.totals.calls, 4)
     assert.equal(first.workspacesTruncated, false)
     assert.equal(first.totals.quota, 1)

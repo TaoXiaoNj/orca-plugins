@@ -665,6 +665,7 @@ export function upstreamAlerts(
 }
 
 const WINDOW_MS: Record<Exclude<WindowKey, 'custom'>, number> = {
+  '30m': 30 * 60_000,
   '1h': HOUR,
   '2h': 2 * HOUR,
   '5h': 5 * HOUR,

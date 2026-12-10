@@ -407,6 +407,27 @@ test('custom ranges keep only the requested days', () => {
   assert.equal(snapshot.windowEnd, now)
 })
 
+test('a 30m window keeps only calls from the last half hour', () => {
+  const now = Date.UTC(2026, 11, 8, 12, 0, 0)
+  const records: Rec[] = [
+    [now - 29 * 60_000, 0, 0, 10, 1000, 200, null, null, 200, 0, 10],
+    [now - 31 * 60_000, 0, 0, 10, 1000, 200, null, null, 200, 0, 10]
+  ]
+  const snapshot = summarize({
+    window: '30m',
+    now,
+    records,
+    absorbed: [],
+    agents: ['codex'],
+    sessions: [],
+    sessionMap: {},
+    workspaces: []
+  })
+  assert.equal(snapshot.totals.calls, 1)
+  assert.equal(snapshot.windowStart, now - 30 * 60_000)
+  assert.equal(snapshot.windowEnd, now)
+})
+
 test('keeps folders without a live workspace as historical groups', () => {
   const now = Date.UTC(2026, 11, 8, 10, 0, 0)
   const records: Rec[] = [
