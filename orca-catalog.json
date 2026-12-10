@@ -18,9 +18,9 @@
       ],
       "releases": [
         {
-          "version": "0.1.1",
-          "commit": "c1996b4dac12b6bd4fa5ebb2819dc054da9fdb16",
-          "contentHash": "6e87c1a717b0d58f356327f5a6b099eef33c1be3ca57a3382a23b88dcbd8f8da",
+          "version": "0.1.2",
+          "commit": "bb84749128b0d55472115ecf311b31250ad82f98",
+          "contentHash": "e3e5030849bf8c084e545c7f9df5ad7b1007ffbcc648f90f523a108a1ca0cb2b",
           "execution": "trusted-worker",
           "minimumOrca": "1.4.247",
           "name": "API 用量分析",
