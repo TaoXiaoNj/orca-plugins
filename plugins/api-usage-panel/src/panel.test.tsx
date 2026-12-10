@@ -184,7 +184,7 @@ test('renders totals, workspace cards, ambiguity and unassigned', async () => {
   assert.ok(view.find({ text: /最近 0 条异常事件/ }))
   assert.equal(view.find({ label: 'feat/usage' }), null)
   assert.equal(requests.length, 1)
-  assert.equal(requests[0].window, '1h')
+  assert.equal(requests[0].window, '30m')
 
   await view.select({ label: '视图' }, 'workspaces')
   assert.ok(view.find({ label: 'feat/usage' }))
@@ -200,9 +200,13 @@ test('renders totals, workspace cards, ambiguity and unassigned', async () => {
   assert.equal(requests.length, 2)
   assert.equal(requests[1].window, '1h')
 
-  await view.press({ label: '刷新' })
+  await view.select({ label: '时间范围' }, '30m')
   assert.equal(requests.length, 3)
-  assert.equal(requests[2].refresh, true)
+  assert.equal(requests[2].window, '30m')
+
+  await view.press({ label: '刷新' })
+  assert.equal(requests.length, 4)
+  assert.equal(requests[3].refresh, true)
   assert.deepEqual(view.errors, [])
   assert.deepEqual(view.warnings, [])
   assert.deepEqual(view.refusals, [])

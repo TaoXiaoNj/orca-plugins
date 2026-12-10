@@ -1,5 +1,5 @@
 // The panel <-> worker contract, declared once: src/panel.tsx and src/worker.ts both read it.
-export type WindowKey = '1h' | '2h' | '5h' | '24h' | '2d' | 'custom'
+export type WindowKey = '30m' | '1h' | '2h' | '5h' | '24h' | '2d' | 'custom'
 
 /** First-token latency over the last few minutes, independent of the selected tab. */
 export interface RecentTtft {

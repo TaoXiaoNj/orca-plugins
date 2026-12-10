@@ -26,9 +26,15 @@ interface HostWorkspace {
 }
 
 function normalizeWindow(value: unknown): WindowKey {
-  return value === '1h' || value === '2h' || value === '5h' || value === '2d' || value === 'custom'
+  return value === '30m' ||
+    value === '1h' ||
+    value === '2h' ||
+    value === '5h' ||
+    value === '24h' ||
+    value === '2d' ||
+    value === 'custom'
     ? value
-    : '1h'
+    : '30m'
 }
 
 class StatsService {

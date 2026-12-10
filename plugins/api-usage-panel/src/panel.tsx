@@ -42,7 +42,7 @@ const loading = atom(false)
 const error = atom<string | null>(null)
 // Keep the selected window in memory only: a persisted value makes screenshots and checks
 // inherit whatever tab the last run left behind instead of the intended default.
-const windowAtom = atom<WindowKey>('1h')
+const windowAtom = atom<WindowKey>('30m')
 type PanelView = 'overview' | 'workspaces'
 const viewAtom = atom<PanelView>('overview')
 const customFrom = atom('')
@@ -447,6 +447,8 @@ function UpstreamAlerts(props: { alerts: UpstreamAlert[] }) {
 
 function windowLabel(window: WindowKey): string {
   switch (window) {
+    case '30m':
+      return '30 分钟'
     case '1h':
       return '1 小时'
     case '2h':
@@ -1089,6 +1091,9 @@ function TimeRangeFilter() {
           void load(false)
         }}
       >
+        <Tab value="30m" label="30 分">
+          {null}
+        </Tab>
         <Tab value="1h" label="1 时">
           {null}
         </Tab>
