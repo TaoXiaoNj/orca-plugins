@@ -18,9 +18,9 @@
       ],
       "releases": [
         {
-          "version": "0.1.3",
-          "commit": "947b5273e289455136c7db4d6611071242570a90",
-          "contentHash": "bbfe97305a6e780d1588893c7f181e30e107a1d80a402ba987af662ccb93717c",
+          "version": "0.1.4",
+          "commit": "245e6bd8eb6980b2a29c2670b7fc65e14a880d31",
+          "contentHash": "a25ccf17409537e2000a49505539c0527b5e48b4095a9bc085d2b4d7f3736332",
           "execution": "trusted-worker",
           "minimumOrca": "1.4.247",
           "name": "API 用量分析",
@@ -33,7 +33,46 @@
           "capabilities": [
             "storage:own",
             "workspace:read"
-          ]
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/api-usage-panel/assets/icon.png",
+              "alt": "API 用量分析",
+              "sha256": "d3c28ba4c9c2349fe38ace79cddd2830efb958abc57dc083ba03167f90c80a2c",
+              "width": 256,
+              "height": 256
+            },
+            "cover": {
+              "path": "plugins/api-usage-panel/assets/cover.png",
+              "alt": "API 用量分析面板的工作区视图：每个 worktree 的调用次数、TTFT、输出速率、耗时分布与全时段累计 token",
+              "sha256": "48147d8a8833fb8aff98f63ea93aa1d4d11fb90709308b6cf8978a24f2058aa4",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/api-usage-panel/assets/shot-overview.png",
+                "alt": "概览视图：最近 2 / 5 / 10 分钟首 token 响应、成功率与延迟指标、错误构成，以及按表现排序的模型性能",
+                "sha256": "9e06ce5ccfcf1c17b94d2084e4be00db53a00be6766ad9c393dfebf53d3262a6",
+                "width": 1280,
+                "height": 800
+              },
+              {
+                "path": "plugins/api-usage-panel/assets/shot-workspaces.png",
+                "alt": "工作区视图：每个 worktree 的窗口内调用数、成功率、调用分布，以及累计 token 的入 / 出 / 缓存拆分",
+                "sha256": "b91ff890938eb27f0e80eb84906abf86acfc6631c0ff40dbe28c1165347e74a0",
+                "width": 1280,
+                "height": 800
+              },
+              {
+                "path": "plugins/api-usage-panel/assets/shot-cumulative.png",
+                "alt": "工作区卡片细节：上排是窗口内的调用与延迟，下排是全时段累计 token 与参与的 agent 数",
+                "sha256": "5f5af830e7fb2ca5fa6f607ef60368ff8884fa46f3200c718ab3c7d1004438dc",
+                "width": 1280,
+                "height": 800
+              }
+            ]
+          }
         }
       ]
     }
