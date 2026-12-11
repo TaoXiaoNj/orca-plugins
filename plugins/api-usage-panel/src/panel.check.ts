@@ -35,6 +35,13 @@ function workspace(
     calls: 120,
     success: 118,
     out: 48_000,
+    lifetime: {
+      calls: 6_200,
+      input: 4_800_000,
+      out: 1_900_000,
+      cacheRead: 21_000_000,
+      agents: 3
+    },
     ttftP50: 4200,
     ttftP90: 12_800,
     firstTextP50: 5100,

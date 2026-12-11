@@ -26,9 +26,10 @@ const CHUNK_PREFIX = 'usage.records.v1.'
 const META_PREFIX = 'usage.meta.v2.'
 const CHUNK_SIZE = 1500
 const META_CHUNK = 200
-// v5 stores provider/model on every record (not just errors) so recent latency and upstream
-// alerts can be computed per model; v4 added provider/model/message to error records.
-const STATE_VERSION = 5
+// v6 stores input and cache-read tokens so the panel can show all-time token totals per
+// worktree; v5 stores provider/model on every record (not just errors) so recent latency and
+// upstream alerts can be computed per model; v4 added provider/model/message to error records.
+const STATE_VERSION = 6
 const INDEX_TTL = 5 * 60_000
 
 export interface StoredState {

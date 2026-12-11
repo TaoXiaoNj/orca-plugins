@@ -91,8 +91,21 @@ export interface WorkspaceStats {
   overload: number
   other429: number
   absorbed: number
+  /** All-time totals for this worktree, independent of the selected window. */
+  lifetime: WorkspaceLifetime
   /** 48 buckets covering exactly the selected window, oldest first. */
   sparkline: SparkBin[]
+}
+
+/** Everything ever recorded for one worktree, every agent session included. */
+export interface WorkspaceLifetime {
+  calls: number
+  input: number
+  out: number
+  /** Prompt tokens the provider served from its cache (billed differently, never added to input). */
+  cacheRead: number
+  /** Distinct agents seen: a worktree keeps its sub-agent sessions in the same total. */
+  agents: number
 }
 
 export interface SparkBin {

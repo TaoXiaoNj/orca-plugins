@@ -17,6 +17,7 @@ function workspace(overrides: Partial<WorkspaceStats>): WorkspaceStats {
     calls: 9876,
     success: 9800,
     out: 1_240_000,
+    lifetime: { calls: 24_000, input: 8_600_000, out: 3_400_000, cacheRead: 96_000_000, agents: 4 },
     ttftP50: 4200,
     ttftP90: 12_800,
     firstTextP50: 5100,
@@ -189,6 +190,10 @@ test('renders totals, workspace cards, ambiguity and unassigned', async () => {
   await view.select({ label: '视图' }, 'workspaces')
   assert.ok(view.find({ label: 'feat/usage' }))
   assert.ok(view.find({ text: /工作区（当前优先 · Top 10）/ }))
+  // Lifetime tokens sit next to the window stats: 8.6M input + 3.4M output = 12.0M total.
+  assert.ok(view.find({ text: /累计 12\.00M tok/ }))
+  assert.ok(view.find({ text: /入 8\.60M \/ 出 3\.40M \/ 缓存 96\.00M/ }))
+  assert.ok(view.find({ text: /4 个 agent · 全时段/ }))
   assert.ok(view.find({ text: /已关闭的历史工作区/ }))
   assert.ok(view.find({ label: 'team/app' }))
   assert.ok(view.find({ text: /folder 末两段匹配到多个 workspace/ }))

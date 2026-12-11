@@ -688,6 +688,23 @@ function WorkspaceCard(props: {
               {props.binLabel} · 窗口内 · 峰值 {formatCount(peak)}
             </Text>
           </Row>
+          <Stack gap="none">
+            <Row justify="between" gap="xs" wrap>
+              <Text size="xs" muted>
+                {`累计 ${formatTokens(
+                  workspace.lifetime.input + workspace.lifetime.out
+                )} tok`}
+              </Text>
+              <Text size="xs" muted>
+                {`${formatCount(workspace.lifetime.agents)} 个 agent · 全时段`}
+              </Text>
+            </Row>
+            <Text size="xs" muted>
+              {`入 ${formatTokens(workspace.lifetime.input)} / 出 ${formatTokens(
+                workspace.lifetime.out
+              )} / 缓存 ${formatTokens(workspace.lifetime.cacheRead)}`}
+            </Text>
+          </Stack>
         </Stack>
       </Card>
     </Box>

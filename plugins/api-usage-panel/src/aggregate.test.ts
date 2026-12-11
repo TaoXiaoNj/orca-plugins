@@ -150,6 +150,58 @@ test('counts only non-final 429/402 attempts as absorbed limits', () => {
   assert.equal(parseRoutingLine(line([{ status: 429 }])), null)
 })
 
+test('lifetime totals ignore the window and fold in every agent of the worktree', () => {
+  const now = Date.UTC(2026, 11, 8, 10, 0, 0)
+  const workspaces: WorkspaceRef[] = [
+    { id: 'a', name: 'alpha', path: '/repo/alpha', kind: 'worktree' }
+  ]
+  const sessionMap: Record<string, SessionMapping> = {
+    s1: { cwd: '/repo/alpha', source: 'codex' },
+    s2: { cwd: '/repo/alpha/src', source: 'claude' }
+  }
+  const records: Rec[] = [
+    // Inside the 30 minute window: the only call the window counters may see.
+    [now - 1000, 0, 0, 100, 5000, 900, 1000, 500, 200, 0, 22.2, null, null, null, 900, 40],
+    // A day and a half older, from another agent: lifetime only.
+    [
+      now - 40 * 3_600_000,
+      1,
+      1,
+      300,
+      6000,
+      800,
+      1200,
+      700,
+      200,
+      0,
+      21.7,
+      null,
+      null,
+      null,
+      2000,
+      0
+    ]
+  ]
+  const snapshot = summarize({
+    window: '30m',
+    now,
+    records,
+    absorbed: [],
+    agents: ['codex', 'claude'],
+    sessions: ['s1', 's2'],
+    sessionMap,
+    workspaces
+  })
+  const card = snapshot.workspaces[0]
+  assert.equal(card.calls, 1)
+  assert.equal(card.out, 100)
+  assert.equal(card.lifetime.calls, 2)
+  assert.equal(card.lifetime.input, 2900)
+  assert.equal(card.lifetime.out, 400)
+  assert.equal(card.lifetime.cacheRead, 40)
+  assert.equal(card.lifetime.agents, 2)
+})
+
 test('summarizes a window into workspaces, unassigned calls and coverage', () => {
   const now = Date.UTC(2026, 11, 8, 10, 0, 0)
   const workspaces: WorkspaceRef[] = [
@@ -609,6 +661,8 @@ test('stores provider/model on every record and message only for errors', () => 
     agent: 'codex',
     session: 's1',
     out: 0,
+    input: 0,
+    cacheRead: 0,
     ms: 100,
     ttft: null,
     firstText: null,

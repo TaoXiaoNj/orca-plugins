@@ -60,7 +60,11 @@ export type Rec = [
   rate: number | null,
   provider?: string | null,
   model?: string | null,
-  message?: string | null
+  message?: string | null,
+  /** Prompt tokens; absent on records written by earlier state versions, read as 0. */
+  input?: number | null,
+  /** Prompt tokens the provider served from cache; kept apart from input. */
+  cacheRead?: number | null
 ]
 
 export const T = 0
@@ -77,6 +81,8 @@ export const RATE = 10
 export const PROVIDER = 11
 export const MODEL = 12
 export const MESSAGE = 13
+export const INPUT = 14
+export const CACHE_READ = 15
 
 export const LIMIT_NONE = 0
 export const LIMIT_QUOTA = 1
@@ -90,6 +96,8 @@ export interface UsageEvent {
   agent: string
   session: string | null
   out: number
+  input: number
+  cacheRead: number
   ms: number | null
   ttft: number | null
   firstText: number | null
@@ -200,6 +208,8 @@ export function parseUsageLine(line: string): UsageEvent | null {
     agent,
     session,
     out: num(raw.out) ?? 0,
+    input: num(raw.in) ?? 0,
+    cacheRead: num(raw.cache_read) ?? 0,
     ms: num(raw.ms),
     ttft: num(raw.ttft_ms),
     firstText: num(raw.first_text_ms),
@@ -267,7 +277,9 @@ export function encodeEvent(
     event.model || null,
     event.status === 200 || event.status === 499
       ? null
-      : event.err.replace(/\s+/g, ' ').trim().slice(0, 200)
+      : event.err.replace(/\s+/g, ' ').trim().slice(0, 200),
+    event.input,
+    event.cacheRead
   ]
 }
 
@@ -436,6 +448,8 @@ interface Accumulator {
   calls: number
   success: number
   out: number
+  /** All-time counters, filled from every record before the window filter. */
+  lifetime: { calls: number; input: number; out: number; cacheRead: number; agents: Set<string> }
   quota: number
   overload: number
   other429: number
@@ -455,6 +469,7 @@ function emptyAccumulator(ref: WorkspaceRef | null): Accumulator {
     calls: 0,
     success: 0,
     out: 0,
+    lifetime: { calls: 0, input: 0, out: 0, cacheRead: 0, agents: new Set<string>() },
     quota: 0,
     overload: 0,
     other429: 0,
@@ -511,6 +526,13 @@ function finish(acc: Accumulator): WorkspaceStats {
     calls: acc.calls,
     success: acc.success,
     out: acc.out,
+    lifetime: {
+      calls: acc.lifetime.calls,
+      input: acc.lifetime.input,
+      out: acc.lifetime.out,
+      cacheRead: acc.lifetime.cacheRead,
+      agents: acc.lifetime.agents.size
+    },
     ttftP50: ttft.p50,
     ttftP90: ttft.p90,
     firstTextP50: p50p90(acc.firstText).p50,
@@ -804,11 +826,21 @@ export function summarize(input: SummarizeInput): StatsSnapshot {
     if (t > snapshotAt) snapshotAt = t
     const session = rec[SESSION] >= 0 ? (sessions[rec[SESSION]] ?? null) : null
     const resolved = resolve(session)
+    const agent = agents[rec[AGENT]] ?? 'unknown'
+
+    // Lifetime totals ignore the window on purpose: the card answers "how much has this
+    // worktree used in total", so every agent session ever mapped to it is folded in here,
+    // before the window filter drops the record below.
+    const lifetime = groupOf(resolved) ?? unassigned
+    lifetime.lifetime.calls += 1
+    lifetime.lifetime.input += rec[INPUT] ?? 0
+    lifetime.lifetime.out += rec[OUT] ?? 0
+    lifetime.lifetime.cacheRead += rec[CACHE_READ] ?? 0
+    lifetime.lifetime.agents.add(agent)
 
     if (t < cut || t >= end) continue
     const bin = binOf(t)
 
-    const agent = agents[rec[AGENT]] ?? 'unknown'
     agentCounts.set(agent, (agentCounts.get(agent) ?? 0) + 1)
     sourceCounts[resolved.source] += 1
     if (rec[PROVIDER] || rec[MODEL]) {

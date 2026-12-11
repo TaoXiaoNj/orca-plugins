@@ -19,6 +19,9 @@ Orca 右侧栏面板：按 **workspace（worktree / folder）** 聚合本机经 
 - 单次耗时：`ms` 的 p50 / p90
 - 输出速率：`out / ((ms - (first_reasoning_ms ?? ttft_ms)) / 1000)`，仅取成功且分母 > 0
 - 输出 token 总量
+- 每个 workspace 卡片的**全时段累计 token**：`in + out` 合计，并分列入 / 出 / 缓存命中
+  （`cache_read`）；按 session 归属汇总，该 worktree 下主 agent 与它启动的子 agent 全部计入。
+  累计值不受时间窗影响，旁边标注参与的 agent 个数
 - 限流分类（`status` + `err` + `err_type`，大小写无关）：
   - 配额类：402、`FreeUsageLimitError`、`free usage limit reached`、`insufficient account funds`、
     `subscription` + `ended|required`、`quota`、`insufficient`
@@ -37,7 +40,8 @@ Orca 右侧栏面板：按 **workspace（worktree / folder）** 聚合本机经 
 
 只读以下文件，不修改 magpie 配置：
 
-- `~/.config/magpie/usage.jsonl`：逐次调用
+- `~/.config/magpie/usage.jsonl`：逐次调用（`t` / `agent` / `session` / `in` / `out` /
+  `cache_read` / `ms` / `ttft_ms` / `status` …）
 - `~/.config/magpie/routing/YYYY-MM-DD.jsonl(.gz)`：路由快照、`tries[]`、`folder`
 
 session → 分组的映射优先级：
@@ -70,6 +74,8 @@ Orca 对声明式布局有 400 个节点的上限，因此卡片最多展示前 
 - 解析出的调用压成定长数组，按 1500 条一块 **gzip + base64** 存入 `orca.storage`，
   另有一个小 manifest 保存 cursor、session 映射与分块数量。manifest 最后写入：
   中途崩溃时旧 cursor 仍有效，下次重读同一段而不会丢调用。
+- 记录格式带版本号（当前 v6，存 `in` / `cache_read`）。版本升级后首次刷新会整体重读一次
+  `usage.jsonl` 补齐历史累计值，之后照旧按 offset 增量。
 - 聚合结果按 `window + 数据版本 + workspace 版本` 缓存；面板打开拉一次，刷新按钮强制
   追加解析，另有 60s 定时刷新（卸载时清理）。
 
